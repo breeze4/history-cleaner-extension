@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>History Cleaner</title>
+  </head>
+  <body>
+    <header>
+      <h1>History Cleaner</h1>
+      <label class="switch" title="Turn cleaning on or off">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <p class="hint">
+      Visits to your listed domains (and their subdomains) are deleted from
+      history automatically.
+    </p>
+
+    <button id="cleanNow" class="primary" type="button">Clean now</button>
+    <button id="manage" class="secondary" type="button">Manage domains</button>
+
+    <div id="status" class="status"></div>
+    <footer id="count"></footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

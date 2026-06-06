@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "History Cleaner",
+  "version": "1.0.0",
+  "description": "Automatically deletes browser history for a list of domains you choose, to keep tempting sites out of sight.",
+  "permissions": ["history", "storage", "alarms"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "History Cleaner"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline';"
+  }
+}

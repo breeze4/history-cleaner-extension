@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>History Cleaner Settings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 80%;
+      margin: 20px auto;
+    }
+
+    input {
+      margin: 5px;
+    }
+
+    h1 {
+      margin-bottom: 4px;
+    }
+
+    .intro {
+      color: #555;
+      max-width: 640px;
+      line-height: 1.5;
+    }
+
+    table {
+      width: auto;
+      max-width: 80%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid #dddddd;
+      text-align: left;
+      padding: 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    th:nth-child(1), td:nth-child(1) { /* Domain */
+      width: 40%;
+    }
+    th:nth-child(2), td:nth-child(2) { /* Coverage */
+      width: 35%;
+    }
+    th:nth-child(3), td:nth-child(3) { /* Actions */
+      width: 25%;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .primary-button {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .primary-button:hover:not(:disabled) {
+      background-color: #45a049;
+    }
+    .primary-button:disabled {
+      background-color: #cccccc;
+      color: #666666;
+      cursor: not-allowed;
+    }
+
+    .secondary-button {
+      background-color: #2196F3;
+      color: white;
+    }
+    .secondary-button:hover {
+      background-color: #1976D2;
+    }
+
+    .actions-cell {
+      padding: 4px !important;
+    }
+    .actions-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: stretch;
+    }
+    .delete-button, .clean-button {
+      width: 100%;
+      min-width: 80px;
+      font-size: 11px;
+      padding: 4px 8px;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .delete-button {
+      background-color: #f44336;
+      color: white;
+    }
+    .delete-button:hover {
+      background-color: #d32f2f;
+    }
+    .clean-button {
+      background-color: #ff9800;
+      color: white;
+    }
+    .clean-button:hover {
+      background-color: #f57c00;
+    }
+
+    .coverage {
+      color: #777;
+      font-size: 13px;
+    }
+
+    .empty-row td {
+      text-align: center;
+      color: #888;
+      font-style: italic;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .radio-option {
+      position: relative;
+    }
+    .radio-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .radio-option label {
+      display: inline-block;
+      padding: 8px 16px;
+      margin: 0;
+      cursor: pointer;
+      font-size: 14px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      background-color: #f9f9f9;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      min-width: 50px;
+      text-align: center;
+    }
+    .radio-option label:hover {
+      border-color: #4CAF50;
+      background-color: #f0f8f0;
+    }
+    .radio-option input[type="radio"]:checked + label {
+      border-color: #4CAF50;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+    }
+
+    .url-input-section {
+      margin-bottom: 20px;
+    }
+    .url-input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+      transition: border-color 0.2s ease;
+    }
+    .url-input:focus {
+      border-color: #4CAF50;
+      outline: none;
+    }
+    .url-preview {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      min-height: 20px;
+    }
+    .preview-placeholder {
+      color: #888;
+      font-style: italic;
+    }
+    .preview-success {
+      color: #2e7d32;
+      background-color: #e8f5e8;
+      border: 1px solid #c8e6c9;
+    }
+    .preview-warning {
+      color: #f57c00;
+      background-color: #fff3e0;
+      border: 1px solid #ffcc02;
+    }
+    .preview-error {
+      color: #d32f2f;
+      background-color: #ffebee;
+      border: 1px solid #ffcdd2;
+    }
+
+    fieldset {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    legend {
+      font-weight: bold;
+      padding: 0 8px;
+    }
+
+    .global-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .counter {
+      color: #555;
+      margin-left: auto;
+      font-size: 14px;
+    }
+
+    /* Accessibility utilities */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    button:focus,
+    input:focus,
+    label:focus {
+      outline: 3px solid #4CAF50;
+      outline-offset: 2px;
+    }
+
+    /* Dark mode support */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #1a1a1a;
+        color: #e0e0e0;
+      }
+      .intro, .coverage, .counter {
+        color: #aaaaaa;
+      }
+      table {
+        background-color: #2d2d2d;
+        color: #e0e0e0;
+      }
+      th {
+        background-color: #3d3d3d;
+        color: #ffffff;
+      }
+      th, td {
+        border-color: #555555;
+      }
+      .url-input {
+        background-color: #2d2d2d;
+        color: #e0e0e0;
+        border-color: #555555;
+      }
+      .url-input:focus {
+        border-color: #66BB6A;
+      }
+      .radio-option label {
+        background-color: #3d3d3d;
+        color: #e0e0e0;
+        border-color: #555555;
+      }
+      .radio-option label:hover {
+        background-color: #4d4d4d;
+        border-color: #66BB6A;
+      }
+      .radio-option input[type="radio"]:checked + label {
+        background-color: #66BB6A;
+        border-color: #66BB6A;
+        color: #1a1a1a;
+      }
+      .primary-button {
+        background-color: #66BB6A;
+        color: #1a1a1a;
+      }
+      .primary-button:hover:not(:disabled) {
+        background-color: #4CAF50;
+      }
+      .secondary-button {
+        background-color: #42A5F5;
+        color: #1a1a1a;
+      }
+      .secondary-button:hover {
+        background-color: #2196F3;
+      }
+      .delete-button {
+        background-color: #EF5350;
+        color: #1a1a1a;
+      }
+      .delete-button:hover {
+        background-color: #f44336;
+      }
+      .clean-button {
+        background-color: #FFA726;
+        color: #1a1a1a;
+      }
+      .clean-button:hover {
+        background-color: #ff9800;
+      }
+      .preview-success {
+        background-color: #1B5E20;
+        border-color: #2E7D32;
+        color: #A5D6A7;
+      }
+      .preview-warning {
+        background-color: #E65100;
+        border-color: #F57C00;
+        color: #FFB74D;
+      }
+      .preview-error {
+        background-color: #B71C1C;
+        border-color: #D32F2F;
+        color: #FFCDD2;
+      }
+      .preview-placeholder {
+        color: #999999;
+      }
+      fieldset {
+        border-color: #555555;
+      }
+      legend {
+        color: #e0e0e0;
+      }
+      button:focus,
+      input:focus,
+      label:focus {
+        outline-color: #66BB6A;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>History Cleaner</h1>
+  <p class="intro">
+    Visits to the domains below — and all of their subdomains — are deleted from
+    your browsing history the moment they happen, plus on a periodic sweep. Use
+    it to keep tempting, time-wasting sites out of sight.
+  </p>
+
+  <h2>Cleaning</h2>
+  <fieldset>
+    <legend>Automatic cleaning</legend>
+    <div class="radio-group" id="enabledGroup" role="radiogroup" aria-label="Automatic cleaning on or off">
+      <div class="radio-option">
+        <input type="radio" id="enabledOn" name="enabled" value="on" checked>
+        <label for="enabledOn">On</label>
+      </div>
+      <div class="radio-option">
+        <input type="radio" id="enabledOff" name="enabled" value="off">
+        <label for="enabledOff">Off</label>
+      </div>
+    </div>
+    <div class="sr-only">Turn automatic history cleaning on or off for all sites.</div>
+  </fieldset>
+
+  <h2>Add a Site</h2>
+  <form id="siteForm" role="form">
+    <div class="url-input-section">
+      <label for="urlInput">Add site (paste any URL or domain):</label>
+      <input type="text" id="urlInput"
+        placeholder="Paste URL or domain (e.g., https://www.instagram.com/explore)"
+        class="url-input" required autocomplete="off" spellcheck="false"
+        aria-describedby="url-help urlPreview">
+      <div id="url-help" class="sr-only">Enter any website URL or domain name to clean its history.</div>
+      <div class="url-preview" id="urlPreview" role="status" aria-live="polite"></div>
+    </div>
+    <button type="submit" class="primary-button">Add Site</button>
+  </form>
+
+  <h2>Cleaned Sites</h2>
+  <div role="region" aria-label="Domains whose history is cleaned">
+    <table aria-label="Domains whose history is cleaned">
+      <thead>
+        <tr>
+          <th scope="col">Domain</th>
+          <th scope="col">Coverage</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="domainListBody"></tbody>
+    </table>
+  </div>
+
+  <div class="global-actions" role="group" aria-label="Global actions">
+    <button type="button" id="cleanAllButton" class="secondary-button">Clean All Now</button>
+    <button type="button" id="resetCounterButton" class="secondary-button">Reset Counter</button>
+    <span class="counter" id="counter"></span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "history-cleaner-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension that automatically deletes browser history for a list of domains you choose.",
+  "private": true,
+  "scripts": {
+    "icons": "node scripts/make-icons.js",
+    "validate": "node scripts/validate.js",
+    "package": "node scripts/package.mjs"
+  },
+  "license": "ISC"
+}
